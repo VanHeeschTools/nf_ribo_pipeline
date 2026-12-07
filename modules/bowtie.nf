@@ -70,7 +70,6 @@ process contaminants_check {
 
     output:
         path "contaminant_counts_${sample_id}.txt"
-        path "passed_contaminant_counts_${sample_id}.txt"
         path "contaminant_counts_${sample_id}_mqc.txt", emit: contaminant_samples
         path "passed_contaminant_counts_${sample_id}_mqc.txt", emit: contaminant_samples_passed
         path "${bam_file}", optional: true

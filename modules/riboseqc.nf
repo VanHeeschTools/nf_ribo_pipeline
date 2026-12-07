@@ -79,6 +79,7 @@ process sort_bedgraphs{
 
     script:
         """
+        export TMPDIR=\$(pwd)
         sort -k1,1 -k2,2n ${bedgraph_file} > ${bedgraph_file.simpleName}_sorted.bedgraph
         """
 }

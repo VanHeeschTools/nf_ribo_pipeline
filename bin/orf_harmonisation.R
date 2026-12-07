@@ -291,7 +291,7 @@ multiqc_orfcaller_table <- function(orf_dfs) {
   
   multiqc_table <- bind_rows(count_tables)
   sorted_cols <- names(sort(colMeans(multiqc_table[, -1]), decreasing = TRUE))
-  multiqc_table %>%
+  multiqc_table <- multiqc_table %>%
     dplyr::select(ORFcaller, dplyr::all_of(sorted_cols))
   
   write.table(multiqc_table, "orfcaller_orf_categories_mqc.txt", sep = "\t", row.names = FALSE, quote = FALSE)

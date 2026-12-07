@@ -596,7 +596,7 @@ generate_orf_sequences <- function(orf_table, genome) {
     names(dna_seqs) <- names(tapply(df_seq$seq, df_seq$orf_id, paste0, collapse = ""))
     
     # Translate to protein sequences
-    protein_aa <- Biostrings::translate(dna_seqs)
+    protein_aa <- Biostrings::translate(dna_seqs, no.init.codon = TRUE)
     
     # Convert to plain character
     protein_seqs <- as.character(protein_aa)
